@@ -19,7 +19,7 @@
 #include<Gorgon/Multimedia/Wave.h>
 #include"AudioManager.h"
 using namespace Gorgon;
-#define TO_RADIANS(X) (X)*M_PI/180.0f
+#define TO_RADIANS(X) (X)*(Gorgon::PI)/180.0f
 struct Rect2DMesh{
     std::array<Geometry::Pointf,4> points={
 
@@ -192,7 +192,7 @@ struct Game{
         uint32_t selected_item=0;
     }ui_vars;
     AudioManager& audm;
-    Game(int w,int h,const std::string& title):window(Gorgon::Window::Fullscreen,title,title),audm(AudioManager::Get()){
+    Game(int w,int h,const std::string& title):window({w,h},title,title),audm(AudioManager::Get()){
         font1.LoadFile("./Assets/Nasa.ttf",36);
         ui_vars.bigfont.LoadFile("./Assets/Nasa.ttf",48);
         if(!font1.IsReady()){throw std::runtime_error("font is not ready!");}
@@ -301,7 +301,7 @@ struct Game{
                     gameState=GameState::GAME_START;
                     bullets.clear();
                     map_list.clear();
-                    if (p1_score>=5 or p2_score>=5){
+                    if (p1_score>=5 || p2_score>=5){
 
                         if(p1_score>=5){
                             winner=Winner::PLAYER1;
@@ -323,7 +323,7 @@ struct Game{
                     gameState=GameState::GAME_START;
                     bullets.clear();
                     map_list.clear();
-                    if (p1_score>=5 or p2_score>=5){
+                    if (p1_score>=5 || p2_score>=5){
 
                         if(p1_score>=5){
                             winner=Winner::PLAYER1;
